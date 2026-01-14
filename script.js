@@ -1,0 +1,23 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2639
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 ArialMT;}
+{\colortbl;\red255\green255\blue255;\red26\green26\blue26;\red255\green255\blue255;}
+{\*\expandedcolortbl;;\cssrgb\c13333\c13333\c13333;\cssrgb\c100000\c100000\c100000;}
+\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\deftab720
+\pard\pardeftab720\partightenfactor0
+
+\f0\fs20 \cf2 \cb3 \expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec2 Office.onReady((info) => \{\
+if (info.host === Office.HostType.Excel) \{\
+console.log("Office.js is ready");\
+\}\
+\});\
+\
+async function writeHello() \{\
+await Excel.run(async (context) => \{\
+const sheet = context.workbook.worksheets.getActiveWorksheet();\
+const range = sheet.getRange("A1");\
+range.values = [["Hello from Office.js"]];\
+await context.sync();\
+\});\
+\}}
